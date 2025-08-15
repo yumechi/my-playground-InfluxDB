@@ -171,3 +171,12 @@ logs/
 # *.csv
 # *.json
 # *.xml
+
+# Serena MCP server files (local development only)
+.mcp.json
+mcp_memories/
+.serena/
+serena_memories/
+*.serena
+serena_config.json
+serena_session.json

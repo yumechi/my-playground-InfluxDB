@@ -6,7 +6,7 @@ InfluxDB接続テストスクリプト
 from influxdb_client import InfluxDBClient, Point
 from influxdb_client.client.write_api import SYNCHRONOUS
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 # InfluxDB接続設定
 URL = "http://localhost:8086"
@@ -31,7 +31,7 @@ def test_connection():
                 .tag("location", "tokyo") \
                 .field("temperature", 25.3) \
                 .field("humidity", 60.0) \
-                .time(datetime.utcnow())
+                .time(datetime.now(timezone.utc))
             
             print("📝 テストデータを書き込み中...")
             write_api.write(bucket=BUCKET, org=ORG, record=point)

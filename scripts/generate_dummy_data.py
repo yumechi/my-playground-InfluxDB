@@ -5,7 +5,7 @@ IoTセンサーデータのシミュレーション
 """
 
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from faker import Faker
 from influxdb_client import InfluxDBClient, Point
 from influxdb_client.client.write_api import SYNCHRONOUS
@@ -29,7 +29,7 @@ def generate_sensor_data(num_points: int = 1000, days_back: int = 7) -> list[Poi
     sensor_types = ["temperature", "humidity", "pressure", "light", "co2"]
     device_ids = [f"device_{i:03d}" for i in range(1, 21)]
     
-    start_time = datetime.utcnow() - timedelta(days=days_back)
+    start_time = datetime.now(timezone.utc) - timedelta(days=days_back)
     
     print(f"📊 {num_points}個のセンサーデータポイントを生成中...")
     
@@ -87,7 +87,7 @@ def generate_user_activity_data(num_points: int = 500) -> list[Point]:
     print(f"👤 {num_points}個のユーザーアクティビティデータを生成中...")
     
     for i in range(num_points):
-        timestamp = datetime.utcnow() - timedelta(
+        timestamp = datetime.now(timezone.utc) - timedelta(
             minutes=random.randint(0, 10080)  # 過去1週間
         )
         

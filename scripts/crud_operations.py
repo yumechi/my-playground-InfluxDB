@@ -4,7 +4,7 @@ CRUD操作デモスクリプト
 InfluxDBでのデータの作成、読み取り、更新、削除操作
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from influxdb_client import InfluxDBClient, Point
 from influxdb_client.client.write_api import SYNCHRONOUS
 from influxdb_client.client.delete_api import DeleteApi
@@ -30,7 +30,7 @@ class InfluxDBCRUD:
         
         # テスト用のデータポイントを作成
         points = []
-        base_time = datetime.utcnow()
+        base_time = datetime.now(timezone.utc)
         
         for i in range(5):
             timestamp = base_time - timedelta(minutes=i * 5)
@@ -106,7 +106,7 @@ class InfluxDBCRUD:
             .tag("device_id", "test_device_001") \
             .field("value", 99.9) \
             .field("status", "updated") \
-            .time(datetime.utcnow())
+            .time(datetime.now(timezone.utc))
         
         self.write_api.write(bucket=BUCKET, org=ORG, record=update_point)
         print("✅ データを更新しました（新しいポイントを追加）")
@@ -116,8 +116,8 @@ class InfluxDBCRUD:
         print("🗑️  DELETE: データを削除中...")
         
         # 過去1時間のtest_sensorsデータを削除
-        start_time = datetime.utcnow() - timedelta(hours=1)
-        stop_time = datetime.utcnow()
+        start_time = datetime.now(timezone.utc) - timedelta(hours=1)
+        stop_time = datetime.now(timezone.utc)
         
         predicate = 'r._measurement == "test_sensors" and r.device_id == "test_device_001"'
         

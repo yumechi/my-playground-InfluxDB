@@ -4,7 +4,7 @@
 InfluxDBのデータに対する様々な集計処理とデータ分析
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from influxdb_client import InfluxDBClient
 import pandas as pd
 import numpy as np
@@ -298,7 +298,7 @@ class InfluxDBAnalytics:
         print("\n📋 総合分析レポートを生成中...")
         
         report = {
-            'generated_at': datetime.utcnow().isoformat(),
+            'generated_at': datetime.now(timezone.utc).isoformat(),
             'analysis_period': '24時間',
         }
         
