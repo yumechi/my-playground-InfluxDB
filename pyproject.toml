@@ -1,7 +1,10 @@
+# InfluxDB Playground - not intended for package distribution
+# This is a playground/learning project, not a distributable package
+
 [project]
 name = "influxdb-playground"
 version = "0.1.0"
-description = "InfluxDB試用プロジェクト"
+description = "InfluxDB試用プロジェクト - learning and experimentation only"
 requires-python = ">=3.12"
 dependencies = [
     "influxdb-client>=1.47.0",
@@ -20,6 +23,11 @@ dev = [
     "ruff>=0.8.0",
     "mypy>=1.13.0",
 ]
+
+# Explicitly disable package building
+[build-system]
+requires = []
+build-backend = ""
 
 [tool.ruff]
 line-length = 88

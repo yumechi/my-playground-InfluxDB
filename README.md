@@ -116,9 +116,11 @@ mypy .
 
 ```
 .
-├── scripts/                 # 実行スクリプト
-├── src/influxdb_playground/ # メインパッケージ
-├── pyproject.toml          # プロジェクト設定
-├── uv.lock                 # 依存関係ロック
-└── README.md               # このファイル
+├── scripts/           # 実行スクリプト
+├── pyproject.toml     # プロジェクト設定（パッケージ配布無効）
+├── uv.lock            # 依存関係ロック
+├── .mise.toml         # Python環境設定
+└── README.md          # このファイル
 ```
+
+**注意**: このプロジェクトはパッケージとして配布されません。学習・実験用のプレイグラウンドです。
